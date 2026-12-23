@@ -949,6 +949,27 @@ html header.top{top:10px;margin:0 max(12px,calc((100% - 1100px)/2));border-radiu
 html header.top .top-in{padding:8px 10px 8px 16px;min-height:58px}
 .viewer{height:calc(100dvh - 80px);margin-top:10px}
 </style>
+<style>
+/* ธีมฟ้า */
+html .vbar.single{display:none!important}
+html[data-theme]{--bg:#e8f6ff;--panel:#fff;--panel2:#eef8ff;--line:#c5e6fb;--line2:#a9d8f7;--ink:#0b2a45;--muted:#52789a;--s0:#dcf0fd;--s1:#fff;--s2:#f5fbff;--s3:#e8f5fe;--blue:#0ea5e9;--cyan:#0284c7;--acc:#0ea5e9;color-scheme:light}
+html[data-theme=dark]{--bg:#06182a;--panel:#0b2239;--panel2:#102d4a;--line:#1b4468;--line2:#26598a;--ink:#e8f6ff;--muted:#8db4d4;--s0:#08203a;--s1:#0b2239;--s2:#0f2a45;--s3:#133352;--cyan:#38bdf8;color-scheme:dark}
+html[data-theme] body:before{background:linear-gradient(180deg,color-mix(in srgb,#38bdf8 34%,var(--bg)),var(--bg) 420px)}
+html[data-theme] .card{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 24px -16px #0284c7aa}
+html[data-theme] .chip.on{background:#0ea5e9;border-color:#0ea5e9;color:#fff}
+html[data-theme] h1 span{background:linear-gradient(90deg,#0284c7,#38bdf8);-webkit-background-clip:text;background-clip:text;filter:none}
+</style>
+<style>
+/* เรียบ: ตัดไล่สี แสง กระจก แอนิเมชัน */
+html *,html *::before,html *::after{box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-theme] body{background:var(--bg)}
+html[data-theme] body::before{display:none}
+html[data-theme] h1{letter-spacing:0;font-size:32px}
+html[data-theme] h1 span{background:none;-webkit-text-fill-color:var(--cyan);color:var(--cyan);filter:none}
+html[data-theme] .btn.primary{background:var(--acc)}
+html .card,html .grp,html .kicker::before{animation:none!important}
+html .card .wm,html .kicker{display:none!important}
+</style>
 </head>
 <body>
 <header class="top">
@@ -964,7 +985,7 @@ html header.top .top-in{padding:8px 10px 8px 16px;min-height:58px}
   <section class="mhero">
     <span class="kicker" id="tagline">เนื้อหา ม.4 เทอม 2</span>
     <h1>CONTENT <span>HUB</span></h1>
-    <div class="pills"><span class="pill"><b id="sSub">0</b> วิชา</span><span class="pill"><b id="sChap">0</b> บทเรียน</span></div>
+    <div class="pills"><span class="pill"><b id="sSub">0</b> วิชา</span><span class="pill"><b id="sChap">0</b> ชุดข้อสอบ</span></div>
   </section>
 
   <section class="msec">
@@ -998,9 +1019,9 @@ html header.top .top-in{padding:8px 10px 8px 16px;min-height:58px}
 
 <section id="chapterView" class="viewer hidden">
   <div class="vbar">
-    <button class="nav prev" id="prevBtn" aria-label="บทก่อนหน้า"></button>
-    <button class="t" id="vtitle" aria-label="เลือกบทเรียน"></button>
-    <button class="nav next" id="nextBtn" aria-label="บทถัดไป"></button>
+    <button class="nav prev" id="prevBtn" aria-label="ชุดก่อนหน้า"></button>
+    <button class="t" id="vtitle" aria-label="เลือกชุดข้อสอบ"></button>
+    <button class="nav next" id="nextBtn" aria-label="ชุดถัดไป"></button>
   </div>
   <div class="vframe" id="vframe"></div>
 </section>
@@ -1097,7 +1118,7 @@ function cardHTML(s, i){
       <span class="ico">${subjIcon(s.icon, s.name)}</span>
       <span class="pin ${isPinned(s.id) ? 'on' : ''}" data-pin="${esc(s.id)}" role="button" aria-label="รายการโปรด">${isPinned(s.id) ? ico('star','fill') : ico('star')}</span>
       <b>${esc(s.name)}</b>
-      <span class="tags"><span class="code">${esc(s.code)}</span><span class="n">${s.chapters.length ? s.chapters.length + ' บท' : 'เร็ว ๆ นี้'}</span></span>
+      <span class="tags"><span class="code">${esc(s.code)}</span><span class="n">${s.chapters.length ? s.chapters.length + ' ชุด' : 'เร็ว ๆ นี้'}</span></span>
     </button>`;
 }
 function groupHTML(name, color, items, star){
@@ -1110,14 +1131,14 @@ function renderGrid(keepAnim){
   const q = $('q').value.trim().toLowerCase();
   $('clr').classList.toggle('hidden', !q);
   $('kbd').classList.toggle('hidden', !!q);
-  const match = s => !q || (s.name + ' ' + s.code).toLowerCase().includes(q);
+  const match = s => s.chapters.length && (!q || (s.name + ' ' + s.code).toLowerCase().includes(q));
   let out = '', total = 0;
   if (activeCat === 'pin') {
     const l = SUBJECTS.filter(s => isPinned(s.id) && match(s));
     total = l.length;
     out = l.length ? groupHTML('รายการโปรด', '#fbbf24', l, true) : '';
   } else {
-    const favs = activeCat === 'all' && !q ? SUBJECTS.filter(s => isPinned(s.id)) : [];
+    const favs = activeCat === 'all' && !q ? SUBJECTS.filter(s => isPinned(s.id) && match(s)) : [];
     if (favs.length) out += groupHTML('รายการโปรด', '#fbbf24', favs, true);
     CATS.slice(2).forEach(c => {
       if (activeCat !== 'all' && activeCat !== c.k) return;
@@ -1127,7 +1148,7 @@ function renderGrid(keepAnim){
       out += groupHTML(c.name, c.color, l);
     });
   }
-  $('grid').innerHTML = out || (activeCat === 'pin' && !q ? '' : `<div class="msg">ไม่พบวิชาที่ค้นหา<br>ลองพิมพ์ชื่ออื่น หรือเลือก "ทั้งหมด"</div>`);
+  $('grid').innerHTML = out || (activeCat === 'pin' && !q ? '' : `<div class="msg">${SUBJECTS.some(s => s.chapters.length) ? 'ไม่พบวิชาที่ค้นหา<br>ลองพิมพ์ชื่ออื่น หรือเลือก "ทั้งหมด"' : 'ยังไม่มีวิชา<br>อัปไฟล์เข้าวิชาไหน วิชานั้นจะขึ้นตรงนี้'}</div>`);
   $('count').textContent = `${total} วิชา`;
 }
 
@@ -1159,7 +1180,7 @@ function renderChapter(s, i){
   const url = k => `/${s.id}/${s.chapters[k].id}`;
   closeSheet();
   const n = s.chapters.length;
-  $('vtitle').innerHTML = `<span class="vt-main"><b>${esc(c.title)}</b><small><span class="vt-sub">${esc(s.name)}</span><span class="vt-no">บท ${i + 1}/${n}</span></small></span><span class="vt-chev">${CHEV}</span>`;
+  $('vtitle').innerHTML = `<span class="vt-main"><b>${esc(c.title)}</b><small><span class="vt-sub">${esc(s.name)}</span><span class="vt-no">ชุด ${i + 1}/${n}</span></small></span><span class="vt-chev">${CHEV}</span>`;
   const vb = document.querySelector('.vbar');
   vb.style.setProperty('--p', ((i + 1) / n * 100) + '%');
   vb.classList.toggle('single', n < 2);
@@ -1171,7 +1192,7 @@ function renderChapter(s, i){
   // สร้าง iframe ใหม่ทุกครั้ง → ไม่สร้าง history ซ้อน ปุ่มย้อนกลับของมือถือจึงทำงานปกติ
   const f = document.createElement('iframe');
   const spin = document.createElement('div');
-  spin.className = 'spin'; spin.textContent = 'กำลังโหลดบทเรียน...';
+  spin.className = 'spin'; spin.textContent = 'กำลังโหลดข้อสอบ...';
   f.title = c.title;
   f.addEventListener('load', () => { spin.remove(); lockDoc(f); });
   f.src = `/content/${encodeURIComponent(s.id)}/${encodeURIComponent(c.file)}`;
@@ -1325,6 +1346,9 @@ function isChapPath(p){
   return !!(s && a[1] && s.chapters.some(c => c.id === a[1]));
 }
 function go(path, st){
+  const a = path.split('/').filter(Boolean).map(decodeURIComponent);   // กดวิชา → เข้าอ่านเลย
+  const sj = a.length === 1 && SUBJECTS.find(x => x.id === a[0]);
+  if (sj && sj.chapters.length) { path = `/${sj.id}/${sj.chapters[0].id}`; st = null; }
   const willChap = isChapPath(path);
   if (willChap && isChapPath(location.pathname)) history.replaceState(history.state, '', path);   // บท→บท: ไม่เพิ่ม history
   else history.pushState(st || (willChap ? {c:1} : null), '', path);
@@ -1350,6 +1374,7 @@ function route(){
     const i = s.chapters.findIndex(c => c.id === parts[1]);
     if (i >= 0) { hideSubjModal(); return renderChapter(s, i); }
   }
+  if (s.chapters.length) { history.replaceState(history.state, '', `/${s.id}/${s.chapters[0].id}`); return renderChapter(s, 0); }
   // /<วิชา> = popup รายการบท ซ้อนบนหน้าที่เปิดอยู่ (ถ้าเปิดลิงก์ตรง ให้หน้ารวมวิชาอยู่ข้างหลัง)
   if (!homeUp && !up('mainView')) renderHome();
   openSubjModal(s);
@@ -2032,7 +2057,7 @@ let ntFresh = new Set();
 function ntKind(title, url){
   url = String(url || ''); title = String(title || '');
   if (/[?&]hw=/.test(url) || /การบ้าน/.test(title)) return 'hw';
-  if (/[?&]c=/.test(url) || /บทเรียน/.test(title)) return 'lesson';
+  if (/[?&]c=/.test(url) || /บทเรียน|ข้อสอบ/.test(title)) return 'lesson';
   if (/[?&]s=/.test(url) || /วิชา/.test(title)) return 'subject';
   return 'other';
 }

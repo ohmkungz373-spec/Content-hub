@@ -360,6 +360,22 @@ button{letter-spacing:.1px}
 .dupbox .dr{display:flex;align-items:center;gap:8px;margin-top:6px}.dupbox .dr span{flex:1;min-width:0;word-break:break-all;color:var(--ink)}.dupbox .dr small{color:var(--muted)}
 .dupbox .dr .ghost{flex:none;min-height:34px;padding:0 12px;font-size:13px}
 </style>
+<style>
+/* ฟ้าเรียบ ให้ตรงกับหน้าเว็บ */
+:root{--bg:#e8f6ff;--bg2:#dcf0fd;--panel:#fff;--panel2:#eef8ff;--line:#c5e6fb;--ink:#0b2a45;--muted:#52789a;--acc:#0284c7;--acc2:#0ea5e9;--ok:#15803d;--bad:#dc2626;--warn:#b45309;--glow:#0ea5e9;color-scheme:light}
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body{background:var(--bg)!important}
+h1{background:none!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)}
+input,select,textarea{background:#fff!important;color:var(--ink)}
+.st,.tab[aria-selected=true]{background:var(--panel)!important}
+.st b{background:none!important;-webkit-text-fill-color:var(--acc);color:var(--acc)}
+.tab[aria-selected=true]{border:1px solid var(--acc)}
+.pri,.logo,.pick .cta,.cur.empty .ei,.cur.empty .chg{background:#0284c7!important;color:#fff!important;animation:none!important}
+.ed-tools .ghost.on{background:var(--panel2)!important;color:var(--ink)!important}
+.top{flex-wrap:wrap;gap:10px}
+.ms-row .ybo{color:#92600a!important;border-color:#d99a06!important}
+.err,.del,.tag.warn{color:#b91c1c!important}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -378,9 +394,9 @@ button{letter-spacing:.1px}
       <div class="brand"><div class="logo" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></div><div><h1>Admin Dashboard</h1><p class="sub">เลือกสิ่งที่อยากทำ</p></div></div>
       <div class="acts"><button class="ghost hidden" id="installBtn" type="button">ติดตั้งแอป</button><button class="ghost" id="logoutBtn" type="button">ออกจากระบบ</button></div>
     </div>
-    <div class="stats"><div class="st"><b id="nSub">0</b><small>วิชาทั้งหมด</small></div><div class="st"><b id="nCh">0</b><small>บทเรียนทั้งหมด</small></div></div>
+    <div class="stats"><div class="st"><b id="nSub">0</b><small>วิชาทั้งหมด</small></div><div class="st"><b id="nCh">0</b><small>ข้อสอชุดั้งหมด</small></div></div>
     <div class="home">
-      <button class="act yel" data-go="subjects" type="button"><span class="ai"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13h6"/></svg></span><b>จัดการวิชา</b><small>เพิ่มวิชา · เพิ่มบท · แก้ชื่อ · ลบ ในที่เดียว</small></button>
+      <button class="act yel" data-go="subjects" type="button"><span class="ai"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13h6"/></svg></span><b>จัดการวิชา</b><small>เพิ่มวิชา · เพิ่มข้อสอบ · แก้ชื่อ · ลบ ในที่เดียว</small></button>
       <button class="act" data-go="push" style="--c:#38bdf8" type="button"><span class="ai"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><b>ส่งแจ้งเตือน</b><small>วิชาใหม่ · การบ้าน · ข้อความอิสระ</small></button>
       <button class="act wide" data-go="files" style="--c:#f472b6" type="button"><span class="ai"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v6M9 14l3-3 3 3"/></svg></span><b>จัดการไฟล์</b><small>เปิดดูทุกโฟลเดอร์ · แก้ไข เขียน อัปโหลด ลบ ย้ายไฟล์ได้ทุกไฟล์</small></button>
       <button class="act wide" data-go="backup" style="--c:#34d399" type="button"><span class="ai"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><b>สำรอง / กู้คืนข้อมูล</b><small>บันทึกทั้งระบบเป็นชื่อได้หลายชุด · เลือกชื่อเพื่อโหลดกลับ</small></button>
@@ -480,9 +496,9 @@ async function loadSubjects(){
   SUBJECTS = srv.concat(SUBJECTS.filter(s => s._new && !srv.some(x => x.id === s.id)));
   $('nSub').textContent = SUBJECTS.length; $('nCh').textContent = SUBJECTS.reduce((n, s) => n + s.chapters.length, 0);
 }
-const cntHtml = n => `<span class="cnt${n ? '' : ' zero'}">${n} บท</span>`;
-const cardHtml = s => `<button class="pc${s.id === CUR ? ' on' : ''}" data-sid="${esc(s.id)}" style="--c:${catOf(s).color}" type="button"><span class="pcn${s.chapters.length ? '' : ' zero'}">${s.chapters.length} บท</span><span class="si">${subjIcon(s.icon, s.name)}</span><b>${esc(s.name)}</b><small>${esc(s.code || '')}</small></button>`;
-/* ---------- จัดการวิชา (เพิ่มวิชา + จัดการบท + เพิ่มบท รวมเป็นที่เดียว) ---------- */
+const cntHtml = n => `<span class="cnt${n ? '' : ' zero'}">${n} ชุด</span>`;
+const cardHtml = s => `<button class="pc${s.id === CUR ? ' on' : ''}" data-sid="${esc(s.id)}" style="--c:${catOf(s).color}" type="button"><span class="pcn${s.chapters.length ? '' : ' zero'}">${s.chapters.length} ชุด</span><span class="si">${subjIcon(s.icon, s.name)}</span><b>${esc(s.name)}</b><small>${esc(s.code || '')}</small></button>`;
+/* ---------- จัดการวิชา (เพิ่มวิชา + จัดการชุด + เพิ่มข้อสอบ รวมเป็นที่เดียว) ---------- */
 const slug = s => (String(s).toLowerCase().match(/[a-z0-9]+/g) || []).join('-').slice(0, 40);
 const toB64 = buf => { const u = new Uint8Array(buf); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
 function titleOf(buf){ try { const t = new TextDecoder('utf-8').decode(buf).replace(/<!--[\s\S]*?-->/g, '').match(/<title>([\s\S]*?)<\/title>/i); return t ? t[1].replace(/\s+/g, ' ').trim().split('|')[0].trim() : ''; } catch(e){ return ''; } }
@@ -507,9 +523,9 @@ function msGrid(){
   const g = $('mg'); if (!g) return;
   const q = MS.q.trim().toLowerCase();
   const l = SUBJECTS.filter(s => !q || (s.name + ' ' + (s.code || '')).toLowerCase().includes(q));
-  g.innerHTML = l.map(s => `<button class="mc" data-sid="${esc(s.id)}" style="--c:${catOf(s).color}" type="button"><span class="si">${subjIcon(s.icon, s.name)}</span><span class="mt"><b>${esc(s.name)}</b><small>${esc(s.code || '')}</small></span><span class="n${s.chapters.length ? '' : ' z'}">${s.chapters.length} บท</span></button>`).join('')
+  g.innerHTML = l.map(s => `<button class="mc" data-sid="${esc(s.id)}" style="--c:${catOf(s).color}" type="button"><span class="si">${subjIcon(s.icon, s.name)}</span><span class="mt"><b>${esc(s.name)}</b><small>${esc(s.code || '')}</small></span><span class="n${s.chapters.length ? '' : ' z'}">${s.chapters.length} ชุด</span></button>`).join('')
     || `<div class="empty" style="grid-column:1/-1">${SUBJECTS.length ? 'ไม่พบวิชา' : 'ยังไม่มีวิชา — กด “+ เพิ่มวิชา” ด้านบน'}</div>`;
-  $('msSum').textContent = `${SUBJECTS.length} วิชา · ${SUBJECTS.reduce((n, s) => n + s.chapters.length, 0)} บท`;
+  $('msSum').textContent = `${SUBJECTS.length} วิชา · ${SUBJECTS.reduce((n, s) => n + s.chapters.length, 0)} ชุด`;
 }
 function msList(){
   MS.v = 'list'; CUR = ''; SEL.clear(); FILES = []; msTitle('จัดการวิชา');
@@ -546,25 +562,25 @@ function msAddSubject(){
       if ($('fNotify').checked) { try { note = pushRes(await sendPush('มีวิชาใหม่: ' + name, 'เข้าไปดูเนื้อหาวิชาใหม่ได้เลย', '/?s=' + encodeURIComponent(id))) + '<br>' + note; } catch(e){ note = 'ส่งแจ้งเตือนไม่สำเร็จ: ' + esc(e.message) + '<br>' + note; } }
       if (!SUBJECTS.some(s => s.id === id)) SUBJECTS.push({ id, name, code, icon: ICON_SEL, order, chapters: [], _new: true });
       statsUpdate();
-      $('fOut').innerHTML = okMsg(`สร้างวิชา “${esc(name)}” แล้ว (commit ${esc(j.commit)})`, note) + `<button class="pri yb" id="goSub" type="button" style="margin-top:12px">${M_PLUS} เข้าไปเพิ่มบทในวิชานี้</button>`;
+      $('fOut').innerHTML = okMsg(`สร้างวิชา “${esc(name)}” แล้ว (commit ${esc(j.commit)})`, note) + `<button class="pri yb" id="goSub" type="button" style="margin-top:12px">${M_PLUS} เข้าไปเพิ่มข้อสอบในวิชานี้</button>`;
       $('goSub').onclick = () => msSubject(id);
       g.textContent = 'สร้างแล้ว'; setTimeout(() => loadSubjects().then(msRefresh).catch(() => {}), 70000);
     } catch(e){ $('fOut').innerHTML = badMsg(e.message); g.disabled = false; g.textContent = 'สร้างวิชา'; }
   };
 }
 
-/* ----- ในวิชา: บททั้งหมด + จัดการ + เพิ่มบท อยู่ที่เดียว ----- */
+/* ----- ในวิชา: ชุดทั้งหมด + จัดการ + เพิ่มข้อสอบ อยู่ที่เดียว ----- */
 function msSubject(id){
   CUR = id; const s = curSubject(); if (!s) return msList();
   MS.v = 'subj'; SEL.clear(); FILES = []; msTitle(s.name);
   $('msMain').innerHTML = `<div class="ms-top"><button class="ghost" id="msBack" type="button">${M_BACK} วิชาทั้งหมด</button><button class="ghost" id="refBtn" type="button">${M_REF} รีเฟรช</button></div>
     <div class="ms-cur" style="--c:${catOf(s).color}"><span class="si">${subjIcon(s.icon, s.name)}</span><div class="tx"><b>${esc(s.name)}</b><small>${esc(s.code || '')}</small></div><span id="msCnt"></span></div>
-    <button class="pri yb" id="msAdd" type="button">${M_PLUS} เพิ่มบท</button>
+    <button class="pri yb" id="msAdd" type="button">${M_PLUS} เพิ่มข้อสอบ</button>
     <input type="file" id="file" accept=".html,text/html" multiple hidden>
     <div id="pend"></div>
     <div class="tools"><button class="ghost" id="selAll" type="button">เลือกทั้งหมด</button><span class="sel" id="selInfo"></span></div>
     <div class="chs" id="chs"></div>
-    <div class="hint">แตะที่บทเพื่อเลือกหลายบท แล้วกดลบ · “แก้ชื่อ” ใช้เปลี่ยนชื่อไฟล์ (ลำดับบทเรียงตามชื่อไฟล์)</div>
+    <div class="hint">แตะที่ชุดเพื่อเลือกหลายชุด แล้วกดลบ · “แก้ชื่อ” ใช้เปลี่ยนชื่อไฟล์ (ลำดับชุดเรียงตามชื่อไฟล์)</div>
     <div class="sticky"><button class="pri dangerbtn hidden" id="delBtn" type="button">ลบที่เลือก</button></div><div id="fOut"></div>`;
   $('msBack').onclick = async () => { if (FILES.length && !(await ask({ title: 'ยังไม่ได้อัปโหลด', body: 'ออกโดยไม่อัปโหลดไฟล์ที่เลือกไว้?', ok: 'ออกเลย', danger: true }))) return; msList(); };
   $('msAdd').onclick = () => $('file').click();
@@ -572,7 +588,7 @@ function msSubject(id){
   $('selAll').onclick = () => { const c = curSubject(), l = c ? c.chapters : []; if (SEL.size === l.length) SEL.clear(); else l.forEach(x => SEL.add(x.file)); renderChs(); };
   $('refBtn').onclick = async () => {
     const r = $('refBtn'); r.disabled = true;
-    try { await loadSubjects(); if (!curSubject()) return msList(); renderChs(); $('fOut').innerHTML = okMsg('อัปเดตรายการบทแล้ว'); setTimeout(() => { if ($('fOut')) $('fOut').innerHTML = ''; }, 2200); }
+    try { await loadSubjects(); if (!curSubject()) return msList(); renderChs(); $('fOut').innerHTML = okMsg('อัปเดตรายการชุดแล้ว'); setTimeout(() => { if ($('fOut')) $('fOut').innerHTML = ''; }, 2200); }
     catch(e){ $('fOut').innerHTML = badMsg('รีเฟรชไม่สำเร็จ ลองใหม่อีกครั้ง'); }
     r.disabled = false;
   };
@@ -607,10 +623,10 @@ const fileBad = (f, i, names) => !FILE_RE.test(f.name) || /^[._]/.test(f.name) |
 function renderPend(){
   const o = $('pend'); if (!o) return;
   if (!FILES.length) { o.innerHTML = ''; return; }
-  o.innerHTML = `<div class="pend"><div class="pend-h"><b>ตั้งชื่อบทก่อนอัปโหลด</b><button class="ghost" id="addMore" type="button">${M_PLUS} ไฟล์เพิ่ม</button></div>
-    ${FILES.map((f, i) => `<div class="fl" data-r="${i}"><span class="fic" aria-hidden="true">${M_FILE}</span><div class="fb"><div class="nmrow"><input data-name="${i}" value="${esc(f.name.replace(/\.html$/i, ''))}" placeholder="ตั้งชื่อบท" aria-label="ชื่อบท" autocomplete="off"><span class="ext">.html</span></div><div class="t">หัวข้อในไฟล์: <b>${f.title ? esc(f.title) : '(ไม่มี &lt;title&gt; จะใช้ชื่อไฟล์แทน)'}</b> · ${(f.size / 1024).toFixed(0)} KB</div><span data-tg="${i}"></span></div><button class="rm" data-rm="${i}" type="button" aria-label="เอาออก">×</button></div>`).join('')}
-    <div class="hint" style="margin-top:8px">ขึ้นต้นชื่อด้วยตัวเลขเพื่อกำหนดลำดับ เช่น 05-เรื่องใหม่ · ชื่อซ้ำกับบทเดิมจะเขียนทับ</div>
-    <label class="chk"><input type="checkbox" id="fNotify"${NOTIFY ? ' checked' : ''}><span>แจ้งเตือนผู้ใช้ว่ามีบทเรียนใหม่</span></label>
+  o.innerHTML = `<div class="pend"><div class="pend-h"><b>ตั้งชื่อชุดก่อนอัปโหลด</b><button class="ghost" id="addMore" type="button">${M_PLUS} ไฟล์เพิ่ม</button></div>
+    ${FILES.map((f, i) => `<div class="fl" data-r="${i}"><span class="fic" aria-hidden="true">${M_FILE}</span><div class="fb"><div class="nmrow"><input data-name="${i}" value="${esc(f.name.replace(/\.html$/i, ''))}" placeholder="ตั้งชื่อชุด" aria-label="ชื่อชุด" autocomplete="off"><span class="ext">.html</span></div><div class="t">หัวข้อในไฟล์: <b>${f.title ? esc(f.title) : '(ไม่มี &lt;title&gt; จะใช้ชื่อไฟล์แทน)'}</b> · ${(f.size / 1024).toFixed(0)} KB</div><span data-tg="${i}"></span></div><button class="rm" data-rm="${i}" type="button" aria-label="เอาออก">×</button></div>`).join('')}
+    <div class="hint" style="margin-top:8px">ขึ้นต้นชื่อด้วยตัวเลขเพื่อกำหนดลำดับ เช่น 05-เรื่องใหม่ · ชื่อซ้ำกับชุดเดิมจะเขียนทับ</div>
+    <label class="chk"><input type="checkbox" id="fNotify"${NOTIFY ? ' checked' : ''}><span>แจ้งเตือนผู้ใช้ว่ามีข้อสอบใหม่</span></label>
     <button class="pri yb" id="upBtn" type="button"></button></div>`;
   $('upBtn').onclick = doUpload; pendCheck();
 }
@@ -622,7 +638,7 @@ function pendCheck(){
     const bad = fileBad(f, i, names); if (bad) ok = false;
     const tg = document.querySelector(`[data-tg="${i}"]`), row = document.querySelector(`[data-r="${i}"]`);
     if (row) row.classList.toggle('bad', bad);
-    if (tg) tg.innerHTML = bad ? '<span class="tag warn">ชื่อไม่ถูกต้องหรือซ้ำ</span>' : have.has(f.name.toLowerCase()) ? '<span class="tag over">จะเขียนทับบทเดิม</span>' : '<span class="tag new">บทใหม่</span>';
+    if (tg) tg.innerHTML = bad ? '<span class="tag warn">ชื่อไม่ถูกต้องหรือซ้ำ</span>' : have.has(f.name.toLowerCase()) ? '<span class="tag over">จะเขียนทับชุดเดิม</span>' : '<span class="tag new">ชุดใหม่</span>';
   });
   $('upBtn').disabled = !ok; $('upBtn').textContent = `อัปโหลด ${FILES.length} ไฟล์เข้า “${s.name}”`;
 }
@@ -634,8 +650,8 @@ async function doUpload(){
   const lessonUrl = '/?s=' + encodeURIComponent(s.id) + (sent.length === 1 ? '&c=' + encodeURIComponent(sent[0].name) : '');
   try {
     const j = await api('upload', { subject: s.id, files: sent.map(f => ({ name: f.name, b64: f.b64 })) });
-    let note = DEPLOY + ' แล้วบทเรียนจะขึ้นหน้าเว็บ';
-    if (NOTIFY) { try { note = pushRes(await sendPush('มีบทเรียนใหม่: ' + s.name, titles.slice(0, 3).join(', ') + (titles.length > 3 ? ` และอีก ${titles.length - 3} บท` : ''), lessonUrl)) + '<br>' + note; } catch(e){ note = 'ส่งแจ้งเตือนไม่สำเร็จ: ' + esc(e.message) + '<br>' + note; } }
+    let note = DEPLOY + ' แล้วข้อสอบจะขึ้นหน้าเว็บ';
+    if (NOTIFY) { try { note = pushRes(await sendPush('มีข้อสอบใหม่: ' + s.name, titles.slice(0, 3).join(', ') + (titles.length > 3 ? ` และอีก ${titles.length - 3} ชุด` : ''), lessonUrl)) + '<br>' + note; } catch(e){ note = 'ส่งแจ้งเตือนไม่สำเร็จ: ' + esc(e.message) + '<br>' + note; } }
     sent.forEach(f => { const t = f.title || f.name.replace(/\.html$/i, ''), ex = s.chapters.find(c => c.file.toLowerCase() === f.name.toLowerCase()); if (ex) ex.title = t; else s.chapters.push({ file: f.name, title: t }); });
     sortCh(s); FILES = []; renderPend(); renderChs();
     $('fOut').innerHTML = okMsg(`อัปโหลด ${j.count} ไฟล์สำเร็จ (commit ${esc(j.commit)})`, note);
@@ -643,16 +659,16 @@ async function doUpload(){
   } catch(e){ $('fOut').innerHTML = badMsg(e.message); if ($('upBtn')) pendCheck(); }
 }
 
-/* ----- รายการบท: เลือก / แก้ชื่อ / ลบ ----- */
+/* ----- รายการชุด: เลือก / แก้ชื่อ / ลบ ----- */
 function renderChs(){
   if (!$('chs')) return;
   const s = curSubject(), list = s ? s.chapters : [];
   SEL = new Set([...SEL].filter(f => list.some(c => c.file === f)));
-  $('chs').innerHTML = list.length ? list.map((c, i) => `<div class="row${SEL.has(c.file) ? ' on' : ''}" data-i="${i}"><span class="ck" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span class="n">${i + 1}</span><div class="tx" title="${esc(c.file)}"><div class="tt">${esc(c.title)}</div><div class="ff">${esc(c.file)}</div></div><button class="edit" data-edit="${i}" type="button">แก้ชื่อ</button></div>`).join('') : '<div class="empty">ยังไม่มีบทเรียนในวิชานี้<br>กด “+ เพิ่มบท” ด้านบนเพื่อเพิ่ม</div>';
+  $('chs').innerHTML = list.length ? list.map((c, i) => `<div class="row${SEL.has(c.file) ? ' on' : ''}" data-i="${i}"><span class="ck" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span class="n">${i + 1}</span><div class="tx" title="${esc(c.file)}"><div class="tt">${esc(c.title)}</div><div class="ff">${esc(c.file)}</div></div><button class="edit" data-edit="${i}" type="button">แก้ชื่อ</button></div>`).join('') : '<div class="empty">ยังไม่มีข้อสอบในวิชานี้<br>กด “+ เพิ่มข้อสอบ” ด้านบนเพื่อเพิ่ม</div>';
   $('msCnt').innerHTML = cntHtml(list.length);
-  $('selInfo').textContent = SEL.size ? `เลือก ${SEL.size} จาก ${list.length} บท` : (list.length ? `ทั้งหมด ${list.length} บท` : '');
+  $('selInfo').textContent = SEL.size ? `เลือก ${SEL.size} จาก ${list.length} ชุด` : (list.length ? `ทั้งหมด ${list.length} ชุด` : '');
   $('selAll').textContent = list.length && SEL.size === list.length ? 'ยกเลิกทั้งหมด' : 'เลือกทั้งหมด'; $('selAll').classList.toggle('hidden', !list.length);
-  $('delBtn').classList.toggle('hidden', !SEL.size); $('delBtn').textContent = `ลบที่เลือก (${SEL.size} บท)`;
+  $('delBtn').classList.toggle('hidden', !SEL.size); $('delBtn').textContent = `ลบที่เลือก (${SEL.size} ชุด)`;
   statsUpdate();
 }
 async function onChsClick(e){
@@ -662,7 +678,7 @@ async function onChsClick(e){
     const c = s.chapters[+ed.dataset.edit]; if (!c) return;
     const nn = await ask({ title: 'แก้ชื่อไฟล์', body: `ชื่อเดิม: ${c.file}\nขึ้นต้นด้วยตัวเลขเพื่อกำหนดลำดับ เช่น 05-เรื่องใหม่.html`, input: c.file, ok: 'บันทึกชื่อ' });
     if (nn === null || nn === c.file) return;
-    if (!FILE_RE.test(nn) || /^[._]/.test(nn) || s.chapters.some(x => x !== c && x.file.toLowerCase() === nn.toLowerCase())) { $('fOut').innerHTML = badMsg('ชื่อไฟล์ไม่ถูกต้องหรือซ้ำกับบทอื่น (ต้องลงท้าย .html)'); return; }
+    if (!FILE_RE.test(nn) || /^[._]/.test(nn) || s.chapters.some(x => x !== c && x.file.toLowerCase() === nn.toLowerCase())) { $('fOut').innerHTML = badMsg('ชื่อไฟล์ไม่ถูกต้องหรือซ้ำกับชุดอื่น (ต้องลงท้าย .html)'); return; }
     try {
       const j = await api('rename', { subject: s.id, from: c.file, to: nn });
       c.file = nn; sortCh(s); SEL.clear(); renderChs();
@@ -676,13 +692,13 @@ async function onChsClick(e){
 }
 async function doDelete(){
   const s = curSubject(), files = [...SEL]; if (!s || !files.length) return;
-  const ok = await ask({ title: `ลบ ${files.length} บท?`, body: files.map(f => '• ' + f).join('\n') + `\n\nจากวิชา ${s.name} · ลบแล้วกู้คืนผ่านหน้านี้ไม่ได้`, ok: 'ลบเลย', danger: true });
+  const ok = await ask({ title: `ลบ ${files.length} ชุด?`, body: files.map(f => '• ' + f).join('\n') + `\n\nจากวิชา ${s.name} · ลบแล้วกู้คืนผ่านหน้านี้ไม่ได้`, ok: 'ลบเลย', danger: true });
   if (!ok) return;
   const b = $('delBtn'); b.disabled = true; b.textContent = 'กำลังลบ...';
   try {
     const j = await api('delete', { subject: s.id, files });
     s.chapters = s.chapters.filter(c => !files.includes(c.file)); SEL.clear(); renderChs();
-    $('fOut').innerHTML = okMsg(`ลบ ${files.length} บทแล้ว (commit ${esc(j.commit)})`, DEPLOY + ' บทจะหายจากหน้าเว็บ');
+    $('fOut').innerHTML = okMsg(`ลบ ${files.length} ชุดแล้ว (commit ${esc(j.commit)})`, DEPLOY + ' ชุดจะหายจากหน้าเว็บ');
   } catch(err){ if ($('fOut')) $('fOut').innerHTML = badMsg(err.message); }
   if ($('delBtn')) b.disabled = false;
 }
@@ -1201,7 +1217,7 @@ async function bkClick(e){
   }
 
   if (act === 'rs') {
-    const ok = await ask({ title: 'กู้คืน “' + it.name + '”?', body: 'ไฟล์ทั้งระบบจะเหมือนตอนที่บันทึกชุดนี้ทุกไฟล์: ไฟล์ที่อยู่ในชุดจะถูกคืนมา ไฟล์ที่ไม่มีในชุดจะถูกลบทิ้ง\n\n(ไม่สร้างชุดสำรอง “ก่อนกู้คืน” อัตโนมัติ — ถ้าต้องการย้อนกลับ ให้บันทึกสำรองเองก่อน)', ok: 'กู้คืนเลย', danger: true });
+    const ok = await ask({ title: 'กู้คืน “' + it.name + '”?', body: 'ไฟล์ทั้งระบบจะเหมือนตอนที่บันทึกชุดนี้ทุกไฟล์: ไฟล์ที่อยู่ในชุดจะถูกคืนมา ไฟล์ที่ไม่มีในชุดจะถูกลชุดิ้ง\n\n(ไม่สร้างชุดสำรอง “ก่อนกู้คืน” อัตโนมัติ — ถ้าต้องการย้อนกลับ ให้บันทึกสำรองเองก่อน)', ok: 'กู้คืนเลย', danger: true });
     if (!ok) return;
     btn.disabled = true;
     fmToast('กำลังกู้คืน…');
