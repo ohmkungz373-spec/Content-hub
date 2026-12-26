@@ -1,13 +1,10 @@
 {
-  "name": "content-hub",
+  "name": "exam-hub",
   "version": "1.0.0",
   "private": true,
-  "description": "Content Hub - เนื้อหา ม.4 เทอม 2",
+  "description": "Exam Hub - ภาษาไทย + English ม.4",
   "scripts": {
     "start": "node server.js",
     "build": "node build.js"
-  },
-  "dependencies": {
-    "web-push": "^3.6.7"
   }
 }
