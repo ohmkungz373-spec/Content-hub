@@ -3,6 +3,14 @@
   "framework": null,
   "buildCommand": "node build.js",
   "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "admin-contenthub.vercel.app" }],
+      "destination": "/admin.html",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     { "source": "/((?!.*\\.).*)", "destination": "/index.html" }
   ]
