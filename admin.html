@@ -359,6 +359,16 @@ button{letter-spacing:.1px}
 .dupbox .dh{color:var(--warn);font-weight:600;line-height:1.4}.dupbox .dh .i{width:15px;height:15px;vertical-align:-3px}
 .dupbox .dr{display:flex;align-items:center;gap:8px;margin-top:6px}.dupbox .dr span{flex:1;min-width:0;word-break:break-all;color:var(--ink)}.dupbox .dr small{color:var(--muted)}
 .dupbox .dr .ghost{flex:none;min-height:34px;padding:0 12px;font-size:13px}
+.fm-list.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;padding:8px}
+.fm-list.grid .fm-r{position:relative;flex-direction:column;justify-content:flex-start;align-items:stretch;min-width:0;padding:26px 4px 8px;border:1px solid var(--line);border-radius:12px}
+.fm-list.grid .fm-r>input{position:absolute;top:6px;left:6px;margin:0}
+.fm-list.grid .fm-r>[data-m]{position:absolute;top:0;right:0}
+.fm-list.grid .fm-r .n{flex:none;flex-direction:column;align-items:center;text-align:center;width:100%;min-width:0}
+.fm-list.grid .fm-r .n .i{width:44px;height:44px;margin:0}
+.fm-list.grid .fm-r .n *{max-width:100%;text-align:center;overflow-wrap:anywhere;white-space:normal}
+.fm-list.grid .empty{grid-column:1/-1}
+.ghost:hover{background:var(--panel2)}
+@media(max-width:520px){.fm-srch{flex-wrap:wrap}.fm-srch input{flex-basis:100%}.fm-srch .ghost{flex:1}}
 </style>
 <style>
 /* ฟ้าเรียบ ให้ตรงกับหน้าเว็บ */
@@ -724,7 +734,7 @@ function pushSheet(){
 const TEXT_EXT = /\.(html?|css|js|mjs|json|md|txt|svg|xml|webmanifest|csv|ya?ml|toml|env|gitignore|gitkeep)$/i;
 const IC_DIR = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
 const IC_FILE = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>';
-let FM = { files: [], dir: '', q: '', sel: new Set(), box: null, dirty: false, tm: {}, touch: {}, tbusy: false, sort: ss.get('fmSort') || 'name', blobs: new Map() };
+let FM = { files: [], dir: '', q: '', sel: new Set(), box: null, dirty: false, tm: {}, touch: {}, tbusy: false, sort: ss.get('fmSort') || 'name', view: ss.get('fmView') || 'list', blobs: new Map() };
 try { const c = JSON.parse(ss.get('fmCache') || 'null'); if (c && Array.isArray(c.files)) FM.files = c.files; const t = JSON.parse(ss.get('fmTm') || 'null'); if (t && typeof t === 'object') FM.tm = t; } catch(e){}
 const fmCacheSave = () => { try { const j = JSON.stringify({ files: FM.files }); if (j.length < 1.6e6) ss.set('fmCache', j); const o = {}; let n = 0; for (const k in FM.tm) { if (!k.endsWith('@') && FM.tm[k] > 0 && n++ < 1500) o[k] = FM.tm[k]; } ss.set('fmTm', JSON.stringify(o)); } catch(e){} };
 const fmMerge = en => { (en || []).forEach(e => { const i = FM.files.findIndex(f => f.path === e.path); if (i >= 0) FM.files[i] = e; else FM.files.push(e); }); fmCacheSave(); };
@@ -790,14 +800,16 @@ function fmHome(){
   FM.dirty = false;
   FM.box.innerHTML = `<div class="fm-bar"><button class="pri" id="fmUp" type="button">${ICO.up}อัปโหลด</button><button class="ghost" id="fmNF" type="button">+ ไฟล์ใหม่</button><button class="ghost" id="fmND" type="button">+ โฟลเดอร์</button><button class="ghost" id="fmRf" type="button">รีเฟรช</button><button class="ghost" id="fmBk" type="button">${ICO.db}สำรอง / กู้คืน</button></div>
     <input type="file" id="fmFile" multiple hidden accept=".zip,application/zip,application/x-zip-compressed,*/*">
-    <div class="fm-srch"><input id="fmQ" placeholder="ค้นหาไฟล์ทั้งหมด…" autocomplete="off" value="${esc(FM.q)}"><button class="ghost" id="fmSort" type="button"></button></div>
+    <div class="fm-srch"><input id="fmQ" placeholder="ค้นหาไฟล์ทั้งหมด…" autocomplete="off" value="${esc(FM.q)}"><button class="ghost" id="fmSort" type="button"></button><button class="ghost" id="fmView" type="button"></button></div>
     <div class="fm-bc" id="fmBc"></div><div class="fm-sum" id="fmSum"></div><div class="fm-list" id="fmList"></div><div id="fmSelBar"></div><div id="fmOut"></div>
     <div class="hint">แตะชื่อเพื่อเปิด · ติ๊กช่องซ้ายเพื่อเลือกหลายรายการแล้วลบ · ปุ่มสามจุด = เปลี่ยนชื่อ/ย้าย/ดาวน์โหลด/ลบ · อัปโหลดรองรับไฟล์เดี่ยวและ .zip (แตกไฟล์อัตโนมัติตาม path ใน zip) · บันทึกแล้ว commit ขึ้น GitHub แล้วเว็บ deploy ใหม่ ~1 นาที</div>`;
   $('fmUp').onclick = () => $('fmFile').click();
   $('fmFile').onchange = async e => { const l = [...e.target.files]; e.target.value = ''; if (l.length) fmUpload(l); };
   $('fmBk').onclick = () => { BK.from = 'files'; fmBackup(); }; $('fmNF').onclick = fmNewFile; $('fmND').onclick = fmNewDir; $('fmRf').onclick = fmLoad;
-  $('fmQ').oninput = e => { FM.q = e.target.value; fmList(); };
+  $('fmQ').oninput = e => { FM.q = e.target.value; FM.sel.clear(); fmList(); };
   const sortLbl = () => { $('fmSort').innerHTML = (FM.sort === 'new' ? ICO.clock : ICO.az) + (FM.sort === 'new' ? 'ใหม่สุดก่อน' : 'ตามชื่อ'); };
+  const viewLbl = () => { const g = FM.view === 'grid'; $('fmList').classList.toggle('grid', g); $('fmView').innerHTML = g ? SV('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>') + 'รายการ' : SV('<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>') + 'ไอคอน'; };
+  viewLbl(); $('fmView').onclick = () => { FM.view = FM.view === 'grid' ? 'list' : 'grid'; ss.set('fmView', FM.view); viewLbl(); };
   sortLbl(); $('fmSort').onclick = () => { FM.sort = FM.sort === 'new' ? 'name' : 'new'; ss.set('fmSort', FM.sort); sortLbl(); fmList(); };
   $('fmList').onclick = fmClick; $('fmList').onchange = e => { const c = e.target.closest('[data-ck]'); if (!c) return; c.checked ? FM.sel.add(c.dataset.ck) : FM.sel.delete(c.dataset.ck); fmList(true); };
   $('fmBc').onclick = e => { const b = e.target.closest('[data-d]'); if (b) { FM.dir = b.dataset.d; FM.q = ''; $('fmQ').value = ''; FM.sel.clear(); fmList(); } };
