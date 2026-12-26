@@ -6,7 +6,7 @@
   "redirects": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "admin-contenthub.vercel.app" }],
+      "has": [{ "type": "host", "value": "examhubz.vercel.app" }],
       "destination": "/admin.html",
       "permanent": false
     }
