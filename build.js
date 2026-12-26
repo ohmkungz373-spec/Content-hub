@@ -80,4 +80,9 @@ try {
 fs.writeFileSync(path.join(OUT, 'subjects.json'), JSON.stringify({ days, subjects }));
 fs.copyFileSync(path.join(ROOT, 'index.html'), path.join(OUT, 'index.html'));
 
+// คัดลอกหน้าแอดมินและไฟล์ประกอบเข้า public/
+fs.readdirSync(ROOT)
+  .filter(f => f === 'admin.html' || f === 'sw.js' || /\.(webmanifest|png|ico)$/i.test(f))
+  .forEach(f => fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f)));
+
 console.log(`[build] เสร็จ: ${subjects.length} วิชา, ${days.length} วันสอบ → public/`);
