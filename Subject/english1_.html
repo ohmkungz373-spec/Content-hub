@@ -16,7 +16,7 @@
   addEventListener("message",function(e){if(e.data&&e.data.hubTheme)a(e.data.hubTheme)});
 })();
 </script>
-<title>ชื่อบทเรียน | ม.4</title>
+<title>อังกฤษ | ม.4</title>
 <!--
 ╔══════════════════════════════════════════════════════════════════════╗
 ║  TEMPLATE_SUBJECT — เทมเพลตบทเรียนสำหรับ CONTENT HUB (ธีมมืดน้ำเงิน)    ║
@@ -2470,11 +2470,25 @@ html body .qr-filter[aria-pressed="true"]{background:#fff;color:#1747c9}
 @media(min-width:561px){.qr-ov{align-items:center}.qr-sheet{border-radius:34px}.qr-drag{visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.qr-ov,.qr-sheet{animation:none!important}}
 </style>
+<style id="smooth">
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+header{background:var(--white)}
+html[data-theme="dark"] header{background:#0b1222}
+button{touch-action:manipulation;transition:transform .12s ease}
+button:active:not(:disabled){transform:scale(.97)}
+.qx-sheet{max-height:80vh;overflow-y:auto}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important;scroll-behavior:auto!important}}
+.qx-why{margin-top:14px;padding:13px 15px;border-left:4px solid #06b6d4;border-radius:12px;background:rgba(6,182,212,.1)}
+html body .qx-card .qr-why{margin-top:3px;padding:10px 14px;border-radius:6px 22px 22px 22px;background:linear-gradient(135deg,#2a6df0,#14257f);color:#fff;font-size:13.5px;line-height:1.7;overflow-wrap:anywhere}
+html body .qx-card .qr-why small{display:block;font-size:12px;font-weight:700;color:#a9ecff}
+html body .qx-card .qr-why{margin-top:14px;overflow-wrap:anywhere}
+#quizArea{overflow-anchor:none}
+</style>
 </head>
 <body>
 
 <header>
-  <div class="logo" id="subjLogo"><span class="lg-ico"><svg class="hi" viewBox="0 0 24 24" fill="none" fill-opacity="0" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"></path><path d="M4 21.5v-16"></path><path d="M9 8h7"></path></svg></span><span class="lg-txt" contenteditable="false">thaiชื่อบทเรียน</span></div>
+  <div class="logo" id="subjLogo"><span class="lg-ico"><svg class="hi" viewBox="0 0 24 24" fill="none" fill-opacity="0" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"></path><path d="M4 21.5v-16"></path><path d="M9 8h7"></path></svg></span><span class="lg-txt" contenteditable="false">ENGLISH</span></div>
   <div class="header-actions">
     <button class="home-top" onclick="goHomeFromSubject()" aria-label="กลับหน้าหลัก"><span data-hi="home" data-c="#fff"><svg class="hi" viewBox="0 0 24 24" fill="none" fill-opacity="0" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"></path><path d="M6 9.5V20h12V9.5"></path><path d="M10 20v-5h4v5"></path></svg></span></button>
     <button class="menu" onclick="openMenu()" aria-label="เปิดเมนู"><span></span><span></span><span></span></button>
@@ -2482,46 +2496,54 @@ html body .qr-filter[aria-pressed="true"]{background:#fff;color:#1747c9}
 </header>
 <div class="overlay" id="overlay" onclick="closeMenu()"></div>
 <aside class="drawer" id="drawer">
-  <div class="drawer-head"><h2><span data-hi="list"><svg class="hi" viewBox="0 0 24 24" fill="none" fill-opacity="0" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg></span> <span id="drawerTitle">ชื่อบทเรียน</span></h2><button class="close" onclick="closeMenu()">×</button></div>
-  <input class="search" id="search" placeholder="ค้นหาใน ชื่อบทเรียน" oninput="filterMenu()">
-  <div id="menuList"><button class="topic-btn active" data-topic-index="0"><span class="topic-num">01</span>
-   <span class="topic-copy">
-     <span class="topic-label">ชื่อบทที่ 1</span>
-     <span class="topic-sub">หัวข้อย่อย 1 · หัวข้อย่อย 2</span>
-   </span>
-   <span class="topic-arrow">›</span></button><div class="menu-section">Quiz</div><button class="topic-btn" data-topic-index="1"><span class="topic-num">02</span>
-   <span class="topic-copy">
-     <span class="topic-label">Quiz</span>
-     <span class="topic-sub"></span>
-   </span>
-   <span class="topic-arrow">›</span></button></div>
+  <div class="drawer-head"><h2><span data-hi="list"><svg class="hi" viewBox="0 0 24 24" fill="none" fill-opacity="0" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg></span> <span id="drawerTitle">อังกฤษ</span></h2><button class="close" onclick="closeMenu()">×</button></div>
+  <input class="search" id="search" placeholder="ค้นหาบทเรียนภาษาอังกฤษ" oninput="filterMenu()">
+  <div id="menuList"><button class="topic-btn active" data-topic-index="0"><span class="topic-num">01</span><span class="topic-copy"><span class="topic-label">Vocabulary: Celebrations</span><span class="topic-sub">6 ข้อ · หน้า 46</span></span><span class="topic-arrow">›</span></button>
+<button class="topic-btn" data-topic-index="1"><span class="topic-num">02</span><span class="topic-copy"><span class="topic-label">Future Simple &amp; Continuous</span><span class="topic-sub">14 ข้อ (มี O-NET 1, A-Level 2)</span></span><span class="topic-arrow">›</span></button>
+<button class="topic-btn" data-topic-index="2"><span class="topic-num">03</span><span class="topic-copy"><span class="topic-label">Past Perfect &amp; Continuous</span><span class="topic-sub">14 ข้อ</span></span><span class="topic-arrow">›</span></button>
+<button class="topic-btn" data-topic-index="3"><span class="topic-num">04</span><span class="topic-copy"><span class="topic-label">Reading: A Taste of the World</span><span class="topic-sub">Seen 3 ข้อ · หน้า 53</span></span><span class="topic-arrow">›</span></button>
+<button class="topic-btn" data-topic-index="4"><span class="topic-num">05</span><span class="topic-copy"><span class="topic-label">Reading: E-mail</span><span class="topic-sub">Unseen 3 ข้อ</span></span><span class="topic-arrow">›</span></button>
+<div class="menu-section">Quiz</div><button class="topic-btn" data-topic-index="5"><span class="topic-num">06</span><span class="topic-copy"><span class="topic-label">Quiz</span><span class="topic-sub">แบบทดสอบท้ายบท</span></span><span class="topic-arrow">›</span></button></div>
 </aside>
 <main>
 <section class="hero">
-  <span class="badge" id="subjBadge">บทเรียน · ชื่อบทเรียน</span>
-  <h1><span id="subjTitle" contenteditable="false">ชื่อบทเรียน</span> <span id="subjAccent"></span></h1>
-  <p id="subjDesc">เนื้อหา + Quiz ท้ายบท</p>
+  <span class="badge" id="subjBadge">Midterm · 40 ข้อ 60 นาที</span>
+  <h1><span id="subjTitle" contenteditable="false">อังกฤษ</span> <span id="subjAccent"></span></h1>
+  <p id="subjDesc">Vocabulary · Tenses · Past Perfect · Reading</p>
   <div class="progress-wrap"><div class="progress-label"><span id="progressText">หน้า 1 / 2</span><span>ความคืบหน้า</span></div><div class="progress"><i id="progress" style="width: 50%;"></i></div></div>
 </section>
 
-<section class="page" id="page" style="">
-  <div class="topic-head">
-   <div class="topic-no">1</div>
-   <div><h2>ชื่อบทที่ 1</h2>
-   <div class="subtitle">บทย่อย: หัวข้อย่อย 1 · หัวข้อย่อย 2</div></div>
-  </div>
-  <p class="intro">คำนำสั้น ๆ ของบทนี้</p>
-  <section class="sec-card"><h3>หัวข้อกล่องที่ 1</h3><ul><li>ข้อความบรรทัดที่ 1</li><li>ข้อความบรรทัดที่ 2</li></ul></section>
-  
-  <div class="note"><b><svg class="hi" viewBox="0 0 24 24" fill="#fbbf24" fill-opacity=".25" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 3 1.1-6.2L3 9.7l6.2-.9z"></path></svg> จุดที่ควรจำ</b><br>สรุปสั้น ๆ ที่ต้องจำ</div>
-  
-  <div class="nav">
-   <button onclick="showTopic(-1)" disabled=""><svg class="hi" viewBox="0 0 24 24" fill="none" fill-opacity="0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg> หน้าก่อนหน้า</button>
-   <button onclick="showTopic(1)">หน้าถัดไป <svg class="hi" viewBox="0 0 24 24" fill="none" fill-opacity="0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
-  </div></section>
+<section class="page" id="page">
+<div class="topic-head"><div class="topic-no">1</div><div>
+<h2>Vocabulary: Celebrations</h2>
+<div class="subtitle">6 ข้อ · หน้า 46</div></div></div>
+<section class="sec-card"><h3>Halloween (31 ต.ค.)</h3>
+<ul><li><b>pumpkin lantern</b> โคมฟักทอง</li><li><b>costume</b> ชุดแฟนซี</li><li><b>scare</b> หลอกให้ตกใจ</li><li><b>trick or treat</b> ไม่ให้ขนมจะโดนแกล้ง</li></ul>
+</section>
+<section class="sec-card"><h3>Eid al-Fitr</h3>
+<ul><li><b>pray in mosques</b> ละหมาดที่มัสยิด</li><li><b>neighbours</b> เพื่อนบ้าน</li><li><b>children receive money</b> เด็กได้รับเงิน</li><li><b>fair</b> งานออกร้าน</li></ul>
+</section>
+<section class="sec-card"><h3>Christmas (ธันวาคม)</h3>
+<ul><li><b>cracker</b> ประทัดกระดาษดึง</li><li><b>stocking</b> ถุงเท้า</li><li><b>carol</b> เพลงคริสต์มาส</li><li><b>decorate</b> ตกแต่ง</li><li><b>exchange gifts</b> แลกของขวัญ</li></ul>
+</section>
+<section class="sec-card"><h3>Carnival (ฤดูใบไม้ผลิ)</h3>
+<ul><li><b>dress up</b> แต่งตัว</li><li><b>street parade</b> ขบวนพาเหรด</li><li><b>streamers</b> สายรุ้ง</li></ul>
+</section>
+<section class="sec-card"><h3>New Year's Eve (31 ธ.ค.)</h3>
+<ul><li><b>fireworks</b> ดอกไม้ไฟ</li><li><b>midnight</b> เที่ยงคืน</li><li><b>exchange greetings</b> กล่าวอวยพรกัน</li></ul>
+</section>
+<section class="sec-card"><h3>ความรู้สึก</h3>
+<ul><li><b>excited</b> ตื่นเต้น</li><li><b>pleased</b> พอใจ ยินดี</li><li><b>relieved</b> โล่งใจ</li><li><b>satisfied</b> พึงพอใจ</li><li><b>thrilled</b> ตื่นเต้นดีใจมาก</li><li><b>fascinated</b> หลงใหล สนใจมาก</li></ul>
+</section>
+<section class="sec-card"><h3>แสดงความยินดีและขอบคุณ</h3>
+<ul><li><b>Congratulations!</b> (ยินดี)</li><li><b>That's great!</b> (ยินดี)</li><li><b>Well done!</b> (ยินดี)</li><li><b>That's fantastic!</b> (ยินดี)</li><li><b>Thanks a lot.</b> (ขอบคุณ)</li><li><b>You're too kind.</b> (ขอบคุณ)</li><li><b>Thank you very much.</b> (ขอบคุณ)</li></ul>
+</section>
+<div class="note"><b>★ จุดที่ควรจำ</b><br>จำให้ได้ว่ากิจกรรมไหนคู่กับเทศกาลไหน</div>
+<div class="nav"><button onclick="showTopic(-1)" disabled>หน้าก่อนหน้า</button><button onclick="showTopic(1)">หน้าถัดไป ›</button></div>
+</section>
 </main>
 
-<div class="footer" id="subjFooter"><span class="ft-ico"><svg class="hi" viewBox="0 0 24 24" fill="none" fill-opacity="0" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"></path><path d="M4 21.5v-16"></path><path d="M9 8h7"></path></svg></span> ชื่อบทเรียน · เรียนให้เข้าใจ ทบทวนได้ทุกเมื่อ</div>
+<div class="footer" id="subjFooter"><span class="ft-ico"><svg class="hi" viewBox="0 0 24 24" fill="none" fill-opacity="0" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"></path><path d="M4 21.5v-16"></path><path d="M9 8h7"></path></svg></span> อังกฤษ · เรียนให้เข้าใจ ทบทวนได้ทุกเมื่อ</div>
 
 <!-- ════════════════════════════════════════════════════════════════════
      ①②③  ข้อมูลวิชา  —  ส่วนที่ต้องแก้เมื่อทำวิชาใหม่ (ทั้งหมดอยู่ในบล็อกเดียว)
@@ -2530,9 +2552,82 @@ html body .qr-filter[aria-pressed="true"]{background:#fff;color:#1747c9}
      ════════════════════════════════════════════════════════════════════ -->
 <script id="subject-data">
 /* ─────────────── ① SUBJECT : ข้อมูลทั่วไปของวิชา ─────────────── */
-const SUBJECT = {"icon": "globe", "name": "อังกฤษ", "examDay": "day1", "order": 1, "level": "ม.4", "badge": "Midterm · 40 ข้อ 60 นาที", "desc": "Vocabulary · Tenses · Past Perfect · Reading"};
-const topics = [{"title": "Vocabulary: Celebrations", "part": "คำศัพท์", "sub": "6 ข้อ · หน้า 46", "sections": [["Halloween (31 ต.ค.)", ["<b>pumpkin lantern</b> โคมฟักทอง", "<b>costume</b> ชุดแฟนซี", "<b>scare</b> หลอกให้ตกใจ", "<b>trick or treat</b> ไม่ให้ขนมจะโดนแกล้ง"]], ["Eid al-Fitr", ["<b>pray in mosques</b> ละหมาดที่มัสยิด", "<b>neighbours</b> เพื่อนบ้าน", "<b>children receive money</b> เด็กได้รับเงิน", "<b>fair</b> งานออกร้าน"]], ["Christmas (ธันวาคม)", ["<b>cracker</b> ประทัดกระดาษดึง", "<b>stocking</b> ถุงเท้า", "<b>carol</b> เพลงคริสต์มาส", "<b>decorate</b> ตกแต่ง", "<b>exchange gifts</b> แลกของขวัญ"]], ["Carnival (ฤดูใบไม้ผลิ)", ["<b>dress up</b> แต่งตัว", "<b>street parade</b> ขบวนพาเหรด", "<b>streamers</b> สายรุ้ง"]], ["New Year's Eve (31 ธ.ค.)", ["<b>fireworks</b> ดอกไม้ไฟ", "<b>midnight</b> เที่ยงคืน", "<b>exchange greetings</b> กล่าวอวยพรกัน"]], ["ความรู้สึก", ["<b>excited</b> ตื่นเต้น", "<b>pleased</b> พอใจ ยินดี", "<b>relieved</b> โล่งใจ", "<b>satisfied</b> พึงพอใจ", "<b>thrilled</b> ตื่นเต้นดีใจมาก", "<b>fascinated</b> หลงใหล สนใจมาก"]], ["แสดงความยินดีและขอบคุณ", ["<b>Congratulations!</b> (ยินดี)", "<b>That's great!</b> (ยินดี)", "<b>Well done!</b> (ยินดี)", "<b>That's fantastic!</b> (ยินดี)", "<b>Thanks a lot.</b> (ขอบคุณ)", "<b>You're too kind.</b> (ขอบคุณ)", "<b>Thank you very much.</b> (ขอบคุณ)"]]], "note": "จำให้ได้ว่ากิจกรรมไหนคู่กับเทศกาลไหน"}, {"title": "Future Simple & Continuous", "part": "ไวยากรณ์", "sub": "14 ข้อ (มี O-NET 1, A-Level 2)", "sections": [["Future Simple", ["ตัดสินใจตอนพูด คำสัญญา การคาดเดา", "<mark class=g>I will help you.</mark>", "คำบอกเวลา: tomorrow, next week, soon"], "<div style=\"margin:10px 0;padding:14px 10px;border-radius:14px;background:#172554;color:#fff;text-align:center\"><div style=\"font-size:13px;opacity:.75;font-weight:700\">สูตร</div><div style=\"font-size:23px;font-weight:900;line-height:1.6\">S + <span style=\"color:#fde047\">will + V1</span></div></div>"], ["Future Continuous", ["กำลังทำอยู่ ณ เวลาหนึ่งในอนาคต", "<mark class=g>At 8 p.m. tomorrow, I will be studying.</mark>", "คำบอกเวลา: at this time tomorrow, at 8 p.m. tonight"], "<div style=\"margin:10px 0;padding:14px 10px;border-radius:14px;background:#172554;color:#fff;text-align:center\"><div style=\"font-size:13px;opacity:.75;font-weight:700\">สูตร</div><div style=\"font-size:23px;font-weight:900;line-height:1.6\">S + <span style=\"color:#fde047\">will be + V-ing</span></div></div>"], ["ข้อควรระวัง", ["<b></b> (<mark class=r>หลัง when / if / before / after ที่พูดถึงอนาคต ใช้ Present Simple</mark>)", "<mark class=g>I will call you when I arrive.</mark>"]]], "note": "มีเวลาเจาะจงในอนาคต มักใช้ will be + V-ing"}, {"title": "Past Perfect & Continuous", "part": "ไวยากรณ์", "sub": "14 ข้อ", "sections": [["Past Perfect", ["เหตุการณ์ที่จบก่อนอีกเหตุการณ์ในอดีต", "<mark class=g>The train had left before we arrived.</mark>"], "<div style=\"margin:10px 0;padding:14px 10px;border-radius:14px;background:#172554;color:#fff;text-align:center\"><div style=\"font-size:13px;opacity:.75;font-weight:700\">สูตร</div><div style=\"font-size:23px;font-weight:900;line-height:1.6\">S + <span style=\"color:#fde047\">had + V3</span></div></div>"], ["Past Perfect Continuous", ["ทำต่อเนื่องมาจนถึงจุดหนึ่งในอดีต เน้นระยะเวลา", "<mark class=g>She had been waiting for two hours when he came.</mark>"], "<div style=\"margin:10px 0;padding:14px 10px;border-radius:14px;background:#172554;color:#fff;text-align:center\"><div style=\"font-size:13px;opacity:.75;font-weight:700\">สูตร</div><div style=\"font-size:23px;font-weight:900;line-height:1.6\">S + <span style=\"color:#fde047\">had been + V-ing</span></div></div>"], ["คำสังเกต", ["before, after, by the time, already, for, since", "<mark class=r>know, like, be, have (ครอบครอง) ปกติไม่ใช้ -ing</mark>"]]], "note": "เกิดก่อนใช้ had ส่วนเกิดทีหลังใช้ Past Simple"}, {"title": "Reading: A Taste of the World", "part": "การอ่าน", "sub": "Seen 3 ข้อ · หน้า 53", "sections": [["ร้านอาหารแปลก 6 แห่ง", ["<b>Dinner in the Sky</b> (เริ่มที่เบลเยียม): เครนยกโต๊ะขึ้นสูงราว 50 เมตร มื้อเต็มนั่งได้ถึง 1 ชั่วโมง", "<b>Modern Toilet</b> (ไทเป): ธีมห้องน้ำ นั่งเก้าอี้ทรงชักโครก", "<b>Dans Le Noir</b> (ลอนดอน): กินในความมืด พนักงานเป็นผู้พิการทางสายตา", "<b>Ithaa</b> (มัลดีฟส์): ใต้ทะเล 5 เมตร เห็นแนวปะการัง 270 องศา", "<b>Treepod Dining</b> (ตราด): นั่งในรังไม้ไผ่สูงราว 5 เมตร เสิร์ฟด้วยซิปไลน์", "<b>Grotta Palazzese</b> (อิตาลี): ร้านในถ้ำหินปูนริมทะเล"]], ["คำศัพท์ตัวหนาในเรื่อง", ["<b>dozens</b> หลายสิบ", "<b>hoisted</b> ถูกยกขึ้น", "<b>horrifying</b> น่าสยอง", "<b>concept</b> แนวคิด", "<b>sight</b> การมองเห็น", "<b>enhances</b> เพิ่มพูน", "<b>impaired</b> บกพร่อง", "<b>panoramic</b> มุมกว้าง", "<b>cuisine</b> อาหาร (ตำรับ)", "<b>finest</b> ดีเยี่ยม", "<b>canopy</b> เรือนยอดไม้"]]], "note": "จำคู่ ร้าน + ประเทศ + จุดเด่น + ตัวเลข"}, {"title": "Reading: E-mail", "part": "การอ่าน", "sub": "Unseen 3 ข้อ", "sections": [["วิธีอ่านอีเมล", ["<b></b> (ดู From / To / Subject ก่อน)", "อ่านคำถามก่อนอ่านเนื้อหา", "หาจุดประสงค์จากย่อหน้าแรก เช่น I am writing to ...", "คำขอให้ทำมักอยู่ท้ายอีเมล เช่น Could you ...?"]]], "note": "จุดประสงค์ รายละเอียด และสิ่งที่ผู้เขียนขอ"}, {"title": "Quiz", "part": "Quiz", "sub": "", "intro": "", "sections": []}];
-const quizQuestions = [["People wear colourful ___ at the carnival.", "costumes", "traditions", "crowds", "fireworks", "A", "costume = ชุดแฟนซี"], ["The festival ___ every February.", "takes part", "takes place", "takes off", "takes care", "B", "take place = จัดขึ้น"], ["I think it ___ tomorrow.", "rains", "rained", "will rain", "had rained", "C", "คาดเดาอนาคตใช้ will"], ["This time tomorrow, we ___ to London.", "fly", "flew", "will fly", "will be flying", "D", "กำลังเกิด ณ เวลาในอนาคต"], ["I will text you when I ___ home.", "get", "will get", "got", "will be getting", "A", "หลัง when ใช้ Present Simple"], ["The phone is ringing. I ___ it.", "answered", "will answer", "had answered", "will be answer", "B", "ตัดสินใจตอนพูด"], ["When we arrived, the film ___.", "starts", "will start", "had started", "has start", "C", "เริ่มก่อนเรามาถึง"], ["He was tired because he ___ all day.", "works", "will work", "is working", "had been working", "D", "ต่อเนื่องก่อนจุดในอดีต"], ["She ___ him for years before they got married.", "had known", "had been knowing", "knows", "will know", "A", "know ไม่ใช้รูป -ing"], ["Which restaurant serves food in the dark?", "Ithaa", "Dans Le Noir", "Modern Toilet", "Treepod Dining", "B", "Dans Le Noir ลอนดอน"], ["How do waiters deliver food at Treepod Dining?", "By crane", "By boat", "By zip line", "By lift", "C", "ใช้ซิปไลน์"], ["Where is the Ithaa restaurant?", "Italy", "Taiwan", "Belgium", "Maldives", "D", "เกาะ Rangali มัลดีฟส์"], ["How high is Dinner in the Sky lifted?", "About 50 metres", "About 5 metres", "About 15 metres", "About 270 metres", "A", "ราว 50 เมตร"], ["Children say 'trick or treat' at ___.", "Christmas", "Halloween", "Carnival", "Eid al-Fitr", "B", "เป็นธรรมเนียมวัน Halloween"], ["People hang up stockings and sing carols at ___.", "Christmas", "Halloween", "New Year's Eve", "Carnival", "A", "ธรรมเนียมคริสต์มาส"], ["Which festival comes after Ramadan?", "Carnival", "Christmas", "Eid al-Fitr", "Halloween", "C", "Eid al-Fitr ฉลองหลังเดือนรอมฎอน"], ["I passed my driving test. I'm so ___!", "relieved", "boring", "scary", "strange", "A", "relieved = โล่งใจ"], ["A: I won the match! B: ___", "You're too kind.", "Well done!", "Thanks a lot.", "Trick or treat!", "B", "ใช้แสดงความยินดี"]];
+const SUBJECT = {
+  // ── จำเป็น ──
+  icon:  "book",               // ไอคอนสีประจำบท: book calc chart sigma atom flask globe code spark target (หรือ <svg>…</svg>)
+  name:  "ชื่อบทเรียน",         // ชื่อบทเรียน — ขึ้นหัวเรื่องในหน้า และเป็นชื่อบนรายการของ Hub
+
+  // ── ไม่จำเป็น (ไม่ใส่ = ใช้ค่าเริ่มต้นจาก name) ──
+  examDay: "day1",            // วันสอบ: "day1" = 4 ม.ค. · "day2" = 6 ม.ค.
+  order: 1,                   // ลำดับการ์ดบนหน้าแรก
+  level: "ม.4",                // ต่อท้ายชื่อแท็บเบราว์เซอร์
+  logo:  "",                   // ข้อความโลโก้มุมซ้ายบน เช่น "CHEMISTRY"  (ค่าเริ่มต้น = name)
+  badge: "",                   // ป้ายเล็กเหนือหัวเรื่อง เช่น "ฟิสิกส์ 1"  (ค่าเริ่มต้น = "บทเรียน · " + name)
+  titleAccent: "",             // คำสีเน้นต่อท้ายหัวเรื่องใหญ่ (เว้นว่างได้)
+  desc:  "เนื้อหา + Quiz ท้ายบท",   // คำอธิบายใต้หัวเรื่อง
+  searchHint: "",              // ตัวอย่างคำค้นในช่องค้นหาบทเรียน เช่น "สมการ อัตราส่วน"
+  footer: ""                   // ข้อความท้ายหน้า  (ค่าเริ่มต้น = name + " · เรียนให้เข้าใจ ทบทวนได้ทุกเมื่อ")
+};
+
+/* ─────────────── ② TOPICS : เนื้อหาแต่ละบท ───────────────
+   หนึ่งบท = หนึ่งออบเจกต์ (เรียงตามลำดับที่จะโชว์ในเมนู)
+   {
+     title: "ชื่อบท",                         // จำเป็น
+     part:  "ส่วนที่ 1",                       // ไม่จำเป็น — หัวกลุ่มในเมนู (ไม่ใส่ = ไม่แบ่งกลุ่ม;
+                                              //   หรือเขียน title เป็น "หมวด · ชื่อบท" ก็จะแยกกลุ่มให้เอง)
+     sub:   "บทย่อย: หัวข้อ 1 · หัวข้อ 2",      // ไม่จำเป็น — บรรทัดเล็กใต้ชื่อบท
+     intro: "คำนำสั้น ๆ",                       // ไม่จำเป็น
+     sections: [                               // กล่องเนื้อหา
+        ["หัวข้อกล่อง", ["ข้อความ 1", "ข้อความ 2"]],
+        ["หัวข้อกล่อง (มีตาราง/HTML เพิ่ม)", ["ข้อความ"], "<div>HTML อิสระ</div>"]   // ช่องที่ 3 ไม่จำเป็น
+     ],
+     formula: "สูตร",                           // ไม่จำเป็น — กล่องสูตรเด่น (ขึ้นบรรทัดใหม่ด้วย \n)
+     note: "สรุปจุดที่ต้องจำ"                    // ไม่จำเป็น — กล่อง "จุดที่ควรจำ"
+   }
+   สำคัญ: บทสุดท้ายต้องเป็นหน้า Quiz เสมอ (sections ว่าง) — ห้ามลบ
+
+   ── การไฮไลท์ข้อความในเนื้อหา (intro / sections / note) ──
+   <b>คำ</b>                — ตัวหนาเฉย ๆ ใช้กับ "คำศัพท์/คำจำกัดความ" ที่กำลังอธิบาย
+   <mark>ข้อความ</mark>      — ไฮไลท์เหลือง (ค่าเริ่มต้น) ใช้กับจุดสำคัญทั่วไปที่ต้องจำ
+   <mark class=b>ข้อความ</mark> — ไฮไลท์ฟ้า   ใช้กับ "ขั้นตอน/ลำดับ" หรือคำนิยามหลัก
+   <mark class=g>ข้อความ</mark> — ไฮไลท์เขียว  ใช้กับ "ตัวอย่างที่ถูกต้อง/ควรทำ"
+   <mark class=r>ข้อความ</mark> — ไฮไลท์แดง   ใช้กับ "จุดที่ออกสอบบ่อย/ข้อควรระวัง/ห้ามพลาด"
+   <mark class=p>ข้อความ</mark> — ไฮไลท์ม่วง  ใช้กับ "สถานการณ์/เงื่อนไข" ที่นำไปสู่คำตอบ
+*/
+const topics = [
+  {
+    title: "ชื่อบทที่ 1",
+    sub: "บทย่อย: หัวข้อย่อย 1 · หัวข้อย่อย 2",
+    intro: "คำนำสั้น ๆ ของบทนี้",
+    sections: [
+      ["หัวข้อกล่องที่ 1", [
+        "ข้อความบรรทัดที่ 1",
+        "ข้อความบรรทัดที่ 2"
+      ]]
+    ],
+    note: "สรุปสั้น ๆ ที่ต้องจำ"
+  },
+  // ▼ เพิ่มบทใหม่ตรงนี้ (คัดลอกบล็อก { ... }, ด้านบนไปวาง) ▼
+
+  // สำคัญ: บทสุดท้าย = หน้า Quiz (ต้องอยู่ท้ายสุดเสมอ)
+  { title: "Quiz", part: "Quiz", sub: "", intro: "", sections: [] }
+];
+
+/* ─────────────── ③ QUIZ : ข้อสอบท้ายบท (ชุดเดียวต่อบทเรียน) ───────────────
+   ทุกข้อ = [ "โจทย์", "ตัวเลือก A", "ตัวเลือก B", "ตัวเลือก C", "ตัวเลือก D", "เฉลย (A/B/C/D)", "คำอธิบายเฉลย" ]
+   ช่องที่ 7 "คำอธิบายเฉลย" ไม่จำเป็น — ถ้าใส่ จะแสดงในกล่องคำอธิบายหลังตอบ และในป็อปอัพ "เฉลย" ตอนจบ
+   สำคัญ: มีชุดเดียวพอ — เพิ่มข้อใหม่ต่อท้ายในวงเล็บ [ ... ] ได้เรื่อย ๆ
+*/
+const quizQuestions = [
+  ["ตัวอย่างโจทย์ข้อที่ 1?", "ตัวเลือก A", "ตัวเลือก B", "ตัวเลือก C", "ตัวเลือก D", "A", "อธิบายสั้น ๆ ว่าทำไมตัวเลือก A ถึงถูกต้อง (อ้างอิงจากเนื้อหาบทนี้)"],
+  ["ตัวอย่างโจทย์ข้อที่ 2?", "ตัวเลือก A", "ตัวเลือก B", "ตัวเลือก C", "ตัวเลือก D", "B", "อธิบายสั้น ๆ ว่าทำไมตัวเลือก B ถึงถูกต้อง"],
+  ["ตัวอย่างโจทย์ข้อที่ 3?", "ตัวเลือก A", "ตัวเลือก B", "ตัวเลือก C", "ตัวเลือก D", "C", "อธิบายสั้น ๆ ว่าทำไมตัวเลือก C ถึงถูกต้อง"],
+  ["ตัวอย่างโจทย์ข้อที่ 4?", "ตัวเลือก A", "ตัวเลือก B", "ตัวเลือก C", "ตัวเลือก D", "D", "อธิบายสั้น ๆ ว่าทำไมตัวเลือก D ถึงถูกต้อง"],
+  ["ตัวอย่างโจทย์ข้อที่ 5?", "ตัวเลือก A", "ตัวเลือก B", "ตัวเลือก C", "ตัวเลือก D", "B", "อธิบายสั้น ๆ ว่าทำไมตัวเลือก B ถึงถูกต้อง"]
+  // ▼ เพิ่มข้อใหม่ตรงนี้ ▼
+];
+/* จำนวนข้อที่สุ่มในโหมดฝึก (โหมดสอบจะออกครบทุกข้อในคลังเสมอ) — ลบบรรทัดนี้ = ให้ระบบคำนวณเอง */
+const quizPracticeCount = 999;
 </script>
 
 <!-- ════════════════════════════════════════════════════════════════════
@@ -2600,7 +2695,7 @@ let currentTopic=0;                               // บทที่เปิด
 const menu=document.getElementById("menuList");
 function buildMenu(list=topics){
  menu.innerHTML="";
- let lastPart=null;
+ let lastPart="";
  if(!list.length){
    const empty=document.createElement("div");
    empty.className="menu-section";
@@ -2784,14 +2879,14 @@ function qzIntro(){
       <span class="qx-m2-top"><span class="qx-m2-ico">${hi("bulb",{c:"#fff"})}</span>${st.attempts?"":'<span class="qx-m2-badge">แนะนำ</span>'}</span>
       <b class="qx-m2-t">โหมดฝึก</b>
       <span class="qx-m2-d">เฉลยทันทีหลังตอบ</span>
-      <span class="qx-m2-meta"><i>${P} ข้อ</i><i>~${mp} นาที</i></span>
+      <span class="qx-m2-meta"><i>สุ่มวนไม่จำกัด</i></span>
       <span class="qx-m2-go">เริ่มฝึกเลย ${hi("right",{c:"currentColor"})}</span>
     </button>
     <button type="button" class="qx-m2 exam" onclick="qzStart('exam')">
       <span class="qx-m2-wm" aria-hidden="true">${hi("target",{c:"#fff"})}</span>
       <span class="qx-m2-top"><span class="qx-m2-ico">${hi("target",{c:"#fff"})}</span></span>
       <b class="qx-m2-t">โหมดสอบจริง</b>
-      <span class="qx-m2-d">ครบทุกข้อ · จับเวลา · ส่งตอนท้าย</span>
+      <span class="qx-m2-d">ครบทุกข้อ · จับเวลา · ส่งเมื่อไรก็ได้</span>
       <span class="qx-m2-meta"><i>${N} ข้อ</i><i>~${me} นาที</i></span>
       <span class="qx-m2-go">เริ่มสอบเลย ${hi("right",{c:"currentColor"})}</span>
     </button>
@@ -2812,11 +2907,11 @@ function qzBuild(only,mode){
       idxs=w.slice(0,h).concat(r,w.slice(h)).slice(0,n).sort((a,b)=>a-b);
     }
   }
-  if(QZ.shuffle) idxs=qzShuf(idxs);
+  idxs=qzShuf(idxs);
   QZ.items=idxs.map(n=>{
     const q=qs[n], right=String(q[5]==null?"":q[5]).trim().toUpperCase();
     let opts=QL.map((l,k)=>({t:q[k+1],ok:l===right})).filter(o=>o.t!=null&&o.t!=="");
-    if(QZ.shuffle&&!opts.some(o=>QZ_FIX.test(String(o.t)))) opts=qzShuf(opts);
+    if(!opts.some(o=>QZ_FIX.test(String(o.t)))) opts=qzShuf(opts);
     return {n,q:q[0],opts,why:q[6]||"",pick:null,lock:false};
   });
 }
@@ -2847,12 +2942,8 @@ function qzPlay(anim){
   const okc=QZ.items.filter(qzOk).length;
   // แถบความคืบหน้า: เริ่มจากความกว้างเดิม แล้วค่อยวิ่งไปค่าใหม่
   const pct=answered/N*100, from=(QZ._bar==null?pct:QZ._bar); QZ._bar=pct;
-  const dots=prac?"":`<div class="qx-dots" id="qxDots">${QZ.items.map((x,k)=>{
-    let c="qx-dot"+(k===QZ.i?" cur":"");
-    if(x.pick!=null) c+=" ans";
-    return `<button type="button" class="${c}" onclick="qzGo(${k})" aria-label="ข้อ ${k+1}">${k+1}</button>`;
-  }).join("")}</div>`;
-  const locked=prac&&it.lock, last=QZ.i===N-1;
+  const dots="";
+  const locked=prac&&it.lock, last=!prac&&QZ.i===N-1;
   const opts=it.opts.map((o,k)=>{
     let c="qx-opt", ic="";
     if(locked){
@@ -2862,11 +2953,11 @@ function qzPlay(anim){
     } else if(it.pick===k){ c+=" picked"; ic=hi("check",{c:"#3b82f6"}); }
     return `<button type="button" class="${c}" ${locked?"disabled":""} onclick="qzPick(${k})"><span class="qx-l">${QL[k]}</span><span class="qx-t">${o.t}</span><span class="qx-ic">${ic}</span></button>`;
   }).join("");
-  let fb="";   // ไม่แสดงเฉลย/คำอธิบายทันที — ดูได้ที่ปุ่มทบทวนหลังจบข้อสอบ
+  let fb=locked&&it.why?`<div class="qr-why"><small>คำอธิบาย</small>${it.why}</div>`:"";   // ไม่แสดงเฉลย/คำอธิบายทันที — ดูได้ที่ปุ่มทบทวนหลังจบข้อสอบ
   let ctrl="";
   if(prac){
     ctrl=locked
-      ?`<div class="qx-dock" id="qxDock"><button type="button" class="qx-btn pri wide ${QZ.cd?"auto":""}" onclick="qzNext()"><span>${last?"ดูผลคะแนน":"ข้อถัดไป"}</span><span class="qx-auto-label">อัตโนมัติใน <b id="qxCdN">${QZ_CD}</b> วิ</span>${hi(last?"trophy":"right",{c:"#fff"})}</button></div>`
+      ?`<div class="qx-dock" id="qxDock"><button type="button" class="qx-btn pri wide" onclick="qzNext()">ข้อถัดไป</button></div>`
       :`<p class="qx-hint">แตะคำตอบที่คิดว่าถูก — เฉลยขึ้นทันที</p>`;
   } else {
     ctrl=`<div class="qx-dock"><div class="qx-row">
@@ -2875,17 +2966,18 @@ function qzPlay(anim){
     </div>
     <button type="button" class="qx-btn submit ${left?"lock":"ready"}" onclick="qzAsk()">${left?hi("warn",{c:"#f59e0b"})+" ส่งคำตอบ · เหลืออีก "+left+" ข้อ":hi("check",{c:"#fff"})+" ส่งคำตอบ"}</button></div>`;
   }
+  const keepY=window.scrollY;
   area.innerHTML=`<div class="qx ${anim?"qx-in":""}">
     <div class="qx-top">
       <div class="qx-meta">
-        <b>ข้อ ${QZ.i+1}<span>/${N}</span></b>
+        ${prac?"":`<b>ข้อ ${QZ.i+1}<span>/${N}</span></b>`}
         <span class="qx-tag ${prac?"p":"e"}">${prac?"โหมดฝึก":"โหมดสอบ"}${QZ.only?" · ทบทวน":""}</span>
         ${prac&&QZ.streak>=2?`<span class="qx-streak">${hi("flame")} x${QZ.streak}</span>`:""}
         <span class="qx-time ${QZ.stopped?"done":(locked?"paused":"")}">${QZ.stopped?hi("check"):hi("clock")} <span id="qzTime">${qzFmt(QZ.sec)}</span>${QZ.stopped?" · หยุดเวลา":(locked?" · พักเวลา":"")}</span>
       </div>
-      <div class="qx-bar"><i id="qxBarI" style="width:${from}%"></i></div>
+      <div class="qx-bar" ${prac?"hidden":""}><i id="qxBarI" style="width:${from}%"></i></div>
       <div class="qx-barrow">
-        <span>${prac?`ทำแล้ว ${answered}/${N} · ถูก ${okc}`:`ตอบแล้ว ${answered}/${N}`}</span>
+        <span>${prac?`ถูก ${okc}`:`ตอบแล้ว ${answered}/${N}`}</span>
       </div>
       ${dots}
     </div>
@@ -2895,9 +2987,10 @@ function qzPlay(anim){
       ${fb}
     </div>
     ${ctrl}
-    <button type="button" class="qx-link qx-swap" onclick="qzQuitAsk()">${hi("grid",{c:"currentColor"})} เลือกโหมดใหม่</button>
+        <button type="button" class="qx-link qx-swap" onclick="qzQuitAsk()">${hi("grid",{c:"currentColor"})} เลือกโหมดใหม่</button>
     ${QZ.confirm?qzConfirmHtml():""}
   </div>`;
+  if(!anim) window.scrollTo({top:keepY,behavior:"instant"});
   const bi=document.getElementById("qxBarI");
   if(bi&&from!==pct){ void bi.offsetWidth; bi.style.width=pct+"%"; }   // บังคับ reflow แล้วให้แถบวิ่งไปค่าใหม่
   const dc=document.getElementById("qxDots"), cur=dc&&dc.querySelector(".cur");
@@ -2928,7 +3021,7 @@ function qzGo(k){
 }
 function qzNext(){
   qzCdKill();
-  if(QZ.i>=QZ.items.length-1){ if(QZ.mode==="practice") qzFinish(); else qzAsk(); return; }
+  if(QZ.i>=QZ.items.length-1){ if(QZ.mode!=="practice") return qzAsk(); const old=QZ.items; qzBuild(QZ.only,"practice"); QZ.items=old.concat(QZ.items); }
   qzGo(QZ.i+1);
 }
 function qzPick(k){
@@ -2939,12 +3032,10 @@ function qzPick(k){
     const ok=it.opts[k].ok;
     QZ.streak=ok?QZ.streak+1:0; QZ.maxStreak=Math.max(QZ.maxStreak,QZ.streak);
     // ตอบครบทุกข้อแล้ว → หยุดเวลาทันที
-    if(QZ.items.every(x=>x.lock)){ QZ.stopped=true; clearInterval(QZ.tm); }
+    
     try{ navigator.vibrate&&navigator.vibrate(ok?12:[25,40,25]); }catch(e){}
-    qzCdKill(); QZ.cd=true;       // ตอบแล้ว → เริ่มนับถอยหลัง 3 วินาที
+    qzCdKill(); QZ.cd=false;       // ตอบแล้ว → เริ่มนับถอยหลัง 3 วินาที
     qzPlay(false);
-    qzCdRun(it);
-    const dk=document.getElementById("qxDock"); if(dk) dk.scrollIntoView({behavior:"smooth",block:"nearest"});
   } else { it.pick=k; qzPlay(false); }
 }
 
@@ -2957,29 +3048,25 @@ function qzAsk(){
 function qzQuitAsk(){ qzCdStop(); QZ.confirm="quit"; qzPlay(false); }
 function qzQuitCancel(){ QZ.confirm=false; qzPlay(false); }
 function qzQuitHtml(){
-  const prac=QZ.mode==="practice", done=QZ.items.filter(x=>x.pick!=null).length, N=QZ.items.length;
   return `<div class="qx-ov quit" onclick="if(event.target===this)qzQuitCancel()" role="dialog" aria-modal="true"><div class="qx-sheet">
     <div class="qx-sheet-ico">${hi("warn")}</div>
-    <h4>${prac?"ออกจากโหมดฝึก?":"ออกจากการสอบ?"}</h4>
-    <p>ตอบไปแล้ว ${done} จาก ${N} ข้อ</p>
-    <p class="w">ถ้าออกตอนนี้ คำตอบและเวลาที่ทำไว้จะหายทั้งหมด</p>
+    <h4>เลือกโหมดใหม่?</h4>
     <div class="qx-quit-acts">
-      <button type="button" class="qx-btn pri wide" onclick="qzQuitCancel()">${prac?"ทำต่อ":"สอบต่อ"}</button>
-      <button type="button" class="qx-btn wide danger" onclick="qzQuit()">ออกและเลือกโหมดใหม่</button>
+      <button type="button" class="qx-btn wide danger" onclick="qzQuitCancel()">ทำต่อ</button>
+      <button type="button" class="qx-btn pri wide" onclick="qzQuit()">เลือกโหมดใหม่</button>
     </div>
   </div></div>`;
 }
 function qzConfirmHtml(){
   if(QZ.confirm==="quit") return qzQuitHtml();
-  const N=QZ.items.length, miss=QZ.items.map((x,k)=>x.pick==null?k:-1).filter(k=>k>=0);
-  if(!miss.length) return "";
-  return `<div class="qx-ov" onclick="if(event.target===this)qzBack()"><div class="qx-sheet">
+  if(QZ.items.every(x=>x.pick!=null)) return "";
+  return `<div class="qx-ov quit" onclick="if(event.target===this)qzQuitCancel()" role="dialog" aria-modal="true"><div class="qx-sheet">
     <div class="qx-sheet-ico">${hi("warn")}</div>
-    <h4>ยังส่งไม่ได้ — ตอบไม่ครบ</h4>
-    <p>ตอบแล้ว ${N-miss.length} จาก ${N} ข้อ</p>
-    <p class="w">ต้องตอบให้ครบทุกข้อก่อน จึงจะส่งได้</p>
-    <div class="qx-miss">${miss.map(k=>`<button type="button" onclick="qzJump(${k})">${k+1}</button>`).join("")}</div>
-    <button type="button" class="qx-btn pri wide" onclick="qzBack()">ไปข้อที่ยังไม่ตอบ (ข้อ ${miss[0]+1})</button>
+    <h4>ส่งคำตอบ?</h4>
+    <div class="qx-quit-acts">
+      <button type="button" class="qx-btn wide danger" onclick="qzQuitCancel()">ทำต่อ</button>
+      <button type="button" class="qx-btn pri wide" onclick="qzFinish()">ส่งคำตอบ</button>
+    </div>
   </div></div>`;
 }
 function qzJump(k){ QZ.confirm=false; qzGo(k); }
@@ -2991,7 +3078,7 @@ function qzBack(){
 
 /* ----- ส่งคำตอบ + สรุปผล ----- */
 function qzFinish(){
-  if(QZ.mode==="exam"&&QZ.items.some(x=>x.pick==null)) return qzAsk();   // ตอบไม่ครบ = ส่งไม่ได้
+  if(QZ.mode==="practice"){ const done=QZ.items.filter(x=>x.pick!=null); if(!done.length) return qzIntro(); QZ.items=done; }   // ตอบไม่ครบ = ส่งไม่ได้
   QZ.confirm=false; QZ.submitted=true; clearInterval(QZ.tm); qzCdKill();
   const T=QZ.items.length; let ok=0,skip=0;
   QZ.items.forEach(x=>{ if(x.pick==null) skip++; else if(qzOk(x)) ok++; });
